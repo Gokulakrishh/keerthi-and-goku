@@ -1,0 +1,4 @@
+# Keep source exports and local review files out of the public website.
+*.pdf
+.DS_Store
+.review/
