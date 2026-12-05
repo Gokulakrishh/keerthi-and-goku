@@ -1,0 +1,14 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[38971],{
+
+/***/ 40936:
+(function(_,__,__webpack_require__){__webpack_require__.n_x=__webpack_require__.n;const __web_req__=__webpack_require__;__web_req__(646335);globalThis._5f74ec40302898c5a55451c9fbd04240=globalThis._5f74ec40302898c5a55451c9fbd04240||{};(function(__c){var Hle=function(a){var b=Fle.box(0),c=Fle.box(a.MXa),d=Gle(()=>{var {start:e,end:f,hs:g,dc:h,easing:k}=c.get();var l=a.DO;var m=a.definition,n=m.hs,p=m.dc;m=m.Oz;l=l?l.get()*m*(n+p):b.get();if(l<g)return e;if(l>=g+h)return f;l-=g;if(m=a.Kq?.get()){n=m.start;p=m.end;let q=m.easing;m=q(n*e,p*f,l,h);l=q(n,p,l,h);return m/l}return k(e,f,l,h)});a.Ix={Wx:b,definition:c,state:d}},Ile=function(a){return a.start!==a.end&&a.dc!==0},g1=__webpack_require__(583259),Gle=g1.EW,Jle=g1.h5,Fle=g1.sH,Kle=g1.WM,Lle=
+g1.XI;var Mle,Nle;
+Mle=class{static D(a){__c.L(a,{Ix:Kle})}get definition(){return this.Ix?.definition.get()??this.MXa}set definition(a){this.Ix?.definition.set(a);this.MXa=a}get state(){return this.Ix?.state??{get:()=>this.definition.end}}play(){this.Ix!=null&&(this.playing=!0,this.engine.play())}pause(){this.playing=!1}tick(a){if(this.Ix!=null){var b=this.definition.dc,c=this.definition.hs,d=this.definition.Er;a=this.Ix.Wx.get()+a;a>=b+c?(this.Ix.Wx.set(b+c),this.pause(),d?.()):this.Ix.Wx.set(a)}}update({end:a,dc:b,
+hs:c,Oz:d,easing:e,Er:f,R1a:g}){var h=this.state.get();this.MXa=d={start:h,end:a,dc:b,hs:c,Oz:d,easing:e,Er:f};if(g||h!==a){if(this.Ix!=null)this.Ix.definition.set(d),this.Ix.Wx.set(0);else if(Ile(d)||g)Hle(this);else{f?.();return}this.play()}else this.Ix!=null&&(this.Ix.definition.set(d),this.Ix.Wx.set(b+c)),this.pause(),f?.()}JD(a){Jle(()=>{var b=this.definition.dc,c=this.definition.hs;__c.v(a>=0&&a<=b+c);this.Ix==null&&Ile(this.definition)&&Hle(this);this.Ix!=null&&this.Ix.Wx.set(a)})}W9a(a){this.DO=
+a;this.pause()}constructor(a,b,c){this.engine=b;this.playing=(Mle.D(this),!1);this.MXa=a;this.Kq=c;Ile(a)&&Hle(this)}};
+Nle=class{static D(a){__c.L(a,{tick:Lle})}play(){this.playing||(this.geb=this.now(),this.playing=!0,this.requestAnimationFrame(this.tick))}pause(){this.playing=!1}CHa(a,b){a=new Mle(a,this,b);this.animations.add(a);return a}iVa(a){this.animations.delete(a)}constructor(a=c=>window.requestAnimationFrame(c),b=()=>performance.now()){this.requestAnimationFrame=a;this.now=b;this.playing=(Nle.D(this),!1);this.animations=new Set;this.geb=0;this.tick=c=>{if(this.playing){var d=!1,e=c-this.geb;for(let f of this.animations)f.playing&&
+(f.tick(e),d=d||f.playing);this.geb=c;d?this.requestAnimationFrame(this.tick):this.pause()}}}};__c.Ev={};__c.Ev.L_c=Mle;__c.Ev.qtb=Nle;
+}).call(globalThis,globalThis._5f74ec40302898c5a55451c9fbd04240);})
+
+}])
+//# sourceMappingURL=sourcemaps/f12110fe6b94e7b1.js.map

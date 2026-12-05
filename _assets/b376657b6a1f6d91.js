@@ -1,0 +1,10 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[44242],{
+
+/***/ 994833:
+(function(_,__,__webpack_require__){__webpack_require__.n_x=__webpack_require__.n;const __web_req__=__webpack_require__;__web_req__(646335);globalThis._5f74ec40302898c5a55451c9fbd04240=globalThis._5f74ec40302898c5a55451c9fbd04240||{};(function(__c){__c.Die=class{process(a){try{for(let g of a){let h=`${g.name}-${g.spanContext().spanId}`;this.performance.mark(`${h}-start`,{startTime:Math.max(g.startTime,0)});this.performance.mark(`${h}-end`,{startTime:g.endTime});let k=g.aborted,l=g.status==="error",m=g.sE==="event";var b="";if(__c.Gb(g))b="UOP: ";else if(m){let u=g.parentSpan;b=u?`Event: ${u.name}.`:"Event: "}l?b=`[Error] ${b}`:k&&(b=`[Aborted] ${b}`);let n=`${b}${g.name}`;var c=this.performance,d=c.measure,e=Math.max(g.startTime,0),f=g.sE===
+"event"?(g.endTime??0)+.5:g.endTime;let p=g.status==="error",q=g.aborted,r=g.sE==="event";b=[];let t=g.parentSpan;t!=null&&b.push(["parent",`${t.name} (${t.startTime.toFixed(2)}ms -> ${(t.endTime??-1).toFixed(2)}ms)`]);for(let u of g.K8)b.push(["child",`${u.name} (${u.startTime.toFixed(2)}ms -> ${(u.endTime??-1).toFixed(2)}ms)`]);for(let u of g.Y0)b.push(["child_event",`${u.name} (${u.startTime.toFixed(2)}ms)`]);d.call(c,n,{start:e,end:f,detail:{devtools:{dataType:"track-entry",track:"Traces",color:p||
+q?"error":r?"tertiary":void 0,properties:b}}})}}catch(g){this.errorService.Ra(g,{Ib:`Failed to export the span buffer from ${__c.Die.name}`,extra:new Map(__c.Mb(a))})}finally{this.Ot?.process(a)}}WD(a){this.Ot?.WD(a)}async flush(){return this.Ot?.flush()}constructor(a,b,c=self.performance){this.errorService=a;this.Ot=b;this.performance=c}};__c.Eie={};__c.Eie.Z_a=__c.Die;
+}).call(globalThis,globalThis._5f74ec40302898c5a55451c9fbd04240);})
+
+}])
+//# sourceMappingURL=sourcemaps/b376657b6a1f6d91.js.map

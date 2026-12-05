@@ -1,0 +1,11 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[40797],{
+
+/***/ 766524:
+(function(_,__,__webpack_require__){__webpack_require__.n_x=__webpack_require__.n;const __web_req__=__webpack_require__;__web_req__(646335);__web_req__(721427);__web_req__(144328);globalThis._5f74ec40302898c5a55451c9fbd04240=globalThis._5f74ec40302898c5a55451c9fbd04240||{};(function(__c){var TV=__c.TV;var Kv=__c.Kv;
+var pIe=function(a){return{type:6,Component:oIe,fallback:a.fallback,$$:a.$$}},qIe=function(a,b,c){var {chd:d}=__c.y(void 0);return d.RCd(a,b,c,void 0)},rIe=function({Zc:a,rect:b},c){var d=qIe(__c.UV(c,"path"),[b.width,b.height],(e,f)=>__c.$v([new __c.Mv(0,new Kv(0,0)),new __c.Ov(0,new Kv(e,0)),new __c.Ov(0,new Kv(e,f)),new __c.Ov(0,new Kv(0,f)),new __c.Ov(0,new Kv(0,0))],4));return TV("transform",{translate:{x:b.left,y:b.top},children:TV("transform",{origin:{x:b.width/2,y:b.height/2},rotation:b.rotation,
+children:TV(a.kV,{link:b.link,children:TV("pathFill",{path:d,children:TV("color",{color:__c.Wn(b.color)})})},__c.UV(c,"link"))})})},sIe=__webpack_require__(719871),p5=sIe.jsx,tIe=sIe.jsxs;var uIe=__webpack_require__(232793).PA;__webpack_require__(84295);var oIe=({data:{C:a},Zc:b},c)=>a.rects.map((d,e)=>TV(rIe,{Zc:b,rect:d},__c.UV(c,`rect-${e}`)));var vIe;vIe=uIe(function({Zc:a,id:b,rect:c}){return p5(a.kV,{link:c.link,children:p5(a.Jw,{Vp:b,XUb:{left:c.left,top:c.top,width:c.width,height:c.height,rotation:c.rotation},style:{backgroundColor:c.color,borderRadius:4,cursor:"pointer"},children:p5("div",{"data-testid":b,style:{width:"100%",height:"100%"}})})})});
+__c.EHd={Xj:__c.Iv()(()=>({...__c.KR,metadata:{type:"demo-16",name:__c.Dc("vAIjvQ",[16])},C:pIe({fallback:uIe(function({ha:{wa:a},Zc:b,data:{C:c}}){return tIe("div",{style:{position:"relative",width:"100%",height:"100%"},children:[c.rects.map((d,e)=>p5(vIe,{Zc:b,id:`rect-${e}`,rect:d},e)),a<=10&&p5("div",{style:{position:"absolute",top:0,left:0,right:0,bottom:0,display:"flex",alignItems:"center",justifyContent:"center",color:"#666",fontSize:8,pointerEvents:"none"},children:"Demo 16: Movable Rects"})]})})})}))};
+}).call(globalThis,globalThis._5f74ec40302898c5a55451c9fbd04240);})
+
+}])
+//# sourceMappingURL=sourcemaps/36a0f21505140b4d.js.map

@@ -1,0 +1,12 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[44057],{
+
+/***/ 75608:
+(function(_,__,__webpack_require__){__webpack_require__.n_x=__webpack_require__.n;const __web_req__=__webpack_require__;__web_req__(646335);__web_req__(279912);__web_req__(144328);__web_req__(766188);globalThis._5f74ec40302898c5a55451c9fbd04240=globalThis._5f74ec40302898c5a55451c9fbd04240||{};(function(__c){var cIe=function(){return{ref:void 0,set:a=>{__c.v(a==null)}}},dIe=__webpack_require__(719871),eIe=dIe.Fragment,m5=dIe.jsx,fIe=dIe.jsxs;var gIe=__webpack_require__(232793).PA;var hIe;hIe=(a,b={})=>__c.j_(a,{color:"#ffffff",...b});
+__c.AHd={Xj:__c.Iv()(({Vw:{WA:a}})=>({...__c.KR,metadata:{type:"demo-12",name:__c.Dc("vAIjvQ",[12])},zW:["responsive"],Yy:__c.ZHe,C:__c.Gv(gIe(function({data:{C:b,local:c},ha:{page:d,wa:e},Zc:f}){var g=a.classes.y7,h=a.classes.UGa,k=[`Document ID: ${d.container.id}`,`Language: ${d.container.language??"not set"}`,`Interactivity: ${e>10?"PERSISTENT":"NONE"}`,`Selected: ${c.selected}`,""].join("\n");d=()=>b.width/2+5;var l=a.computed(()=>b.Oa.length),m=a.JT(b,{Oa:void 0}),n=a.JT(b,{N:void 0}).map(r=>
+[r],([r])=>r),p=[],q=h.create({},{M:{fill:g.create({},{M:{Qa:cIe()}})},attributes:{weight:a.JT(b,{ae:void 0}),color:a.JT(b,{borderColor:void 0}).wOa(),pb:a.JT(b,{Xq:void 0}).map(r=>r??p,r=>r.length?r:void 0),Qc:!0}});return fIe(eIe,{children:[Array(l()).fill(null).map((r,t)=>m5(f.CC,{args:{},M:{stroke:a.box(q),fill:g.create({},{M:{Qa:cIe()},attributes:{color:m.project(__c.UHe(t)).wOa()}})},attributes:{locked:!1,top:0,left:()=>Math.max(t*b.width/l()-.5,0),width:()=>b.width/l()+.5,height:()=>b.height,
+N:n}},t)),m5(f.Ey,{args:{},M:{text:()=>hIe(k,{color:b.tf,...__c.k_(b.$t)})},attributes:{top:5,left:5,width:40,height:40}}),m5(f.Ey,{args:{},M:{text:()=>b.label},attributes:{top:()=>b.height-40-5,left:d,width:40,height:40}}),m5(f.Ey,{args:{},M:{text:()=>c.PHb},attributes:{top:5,left:d,width:40,height:40},poa:!1}),m5(f.Jw,{Vp:"footest",style:{position:"absolute",top:b.height-40-5,left:5,width:40,height:40,color:b.tf},children:m5(f.bi,{text:hIe("This text is rendered as a normal React component.",{color:b.tf,
+...__c.k_(b.$t)})})})]})}))}))};
+}).call(globalThis,globalThis._5f74ec40302898c5a55451c9fbd04240);})
+
+}])
+//# sourceMappingURL=sourcemaps/0607131c914e17c9.js.map

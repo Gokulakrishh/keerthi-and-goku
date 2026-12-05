@@ -1,0 +1,12 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[8084],{
+
+/***/ 18553:
+(function(_,__,__webpack_require__){__webpack_require__.n_x=__webpack_require__.n;const __web_req__=__webpack_require__;__web_req__(646335);__web_req__(144328);globalThis._5f74ec40302898c5a55451c9fbd04240=globalThis._5f74ec40302898c5a55451c9fbd04240||{};(function(__c){var wIe=__webpack_require__(719871),q5=wIe.jsx,xIe=wIe.jsxs;var yIe=__webpack_require__(583259).HT;var zIe=__webpack_require__(232793).PA;var AIe,BIe;AIe=new __c.zn(255,255,255);BIe=class{static D(a){__c.L(a,{dob:yIe})}constructor(){this.dob=(BIe.D(this),"none")}};
+__c.FHd={v3c:{NONE:"none",LOADING:"loading",ERROR:"error"},VGa:{M1c:"label",i1c:"goal",i3c:"status-text"},Xj:__c.Iv()(()=>({...__c.KR,metadata:{type:"demo-17",name:__c.Dc("vAIjvQ",[17])},zW:["responsive"],Yy:()=>new BIe,C:__c.Gv(zIe(function({data:{C:a,local:b},Zc:c}){if(b.dob==="error")return q5(c.Av,{Ob:__c.K("oPUHEg")});if(b.dob==="loading")return q5(c.Iqa,{Ob:__c.K("rOCRTA")});b=`${a.djb}%`;var d=__c.By(__c.Sn(__c.Kn(a.Hla),.1),AIe).tv(),e=__c.Xn(__c.Sn(__c.Kn(a.Hla),.2)),f=__c.Cm.create({...__c.Dm,
+stream:__c.Fi(__c.Hi().attrs(a.I0b).Fb(`${a.djb}% complete`)).build()});return q5("div",{style:{position:"relative",width:"100%",minHeight:"100%",display:"flex",flexDirection:"column",boxSizing:"border-box",padding:24,borderRadius:20,background:d,border:`2px solid ${a.Hla}`},children:xIe("div",{style:{position:"relative",flex:1,display:"flex",flexDirection:"column",justifyContent:"space-between",gap:18},children:[q5("div",{style:{alignSelf:"flex-start",padding:"4px 10px",borderRadius:999,background:e},
+children:q5(c.KE,{text:a.label,selection:{mode:"react",Vp:"label"}})}),q5("div",{children:q5(c.KE,{text:a.KHb,selection:{mode:"react",Vp:"goal"}})}),xIe("div",{style:{display:"grid",gap:12},children:[q5("div",{style:{height:16,borderRadius:999,background:e,border:`2px solid ${a.Hla}`,boxSizing:"border-box",overflow:"hidden"},children:q5("div",{style:{width:b,height:"100%",borderRadius:999,background:a.Hla}})}),q5(c.Jw,{Vp:"status-text",style:{width:"fit-content"},children:q5("div",{style:{display:"inline-block",
+width:"fit-content"},children:q5(c.bi,{text:f})})})]})]})})}))}))};
+}).call(globalThis,globalThis._5f74ec40302898c5a55451c9fbd04240);})
+
+}])
+//# sourceMappingURL=sourcemaps/625e47fa983fd75c.js.map

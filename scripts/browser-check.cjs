@@ -1,0 +1,53 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+(async () => {
+ fs.mkdirSync('.review/browser', {recursive:true});
+ const browser = await chromium.launch({headless:true});
+ const reports=[];
+ for (const viewport of [{width:390,height:844},{width:1440,height:1000}]) {
+  const context = await browser.newContext({viewport,deviceScaleFactor:1});
+  const page = await context.newPage();
+  const missing=[],exceptions=[],requests=[];
+  page.on('pageerror', e=>exceptions.push(String(e)));
+  page.on('request', r=>requests.push(r.url()));
+  page.on('response', r=>{if(r.status()>=400 && r.url().includes('/_assets/')) missing.push({url:r.url(),status:r.status()});});
+  await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:90000});
+  await page.waitForTimeout(6000);
+  await page.screenshot({path:`.review/browser/envelope-${viewport.width}.png`,fullPage:true});
+  const before=await page.locator('body').innerText();
+  const links=await page.locator('a').evaluateAll(as=>as.map(a=>({text:a.textContent,url:a.href})));
+  console.log('ENVELOPE',viewport.width,JSON.stringify({text:before.slice(0,1200),links}));
+  const entrance=page.locator('a[href*="page-2"]').first();
+  await entrance.waitFor({state:'visible',timeout:30000});
+  await entrance.click();
+  await page.waitForURL(/\/page-2\/?$/,{timeout:30000});
+  await page.waitForTimeout(8000);
+  // Scroll through the complete invitation to exercise lazy image/video loading.
+  for(let y=0;y<await page.evaluate(()=>document.documentElement.scrollHeight);y+=viewport.height) {
+   await page.evaluate(y=>window.scrollTo(0,y),y);
+   await page.waitForTimeout(250);
+  }
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.waitForTimeout(2000);
+  const after=await page.locator('body').innerText();
+  await page.screenshot({path:`.review/browser/invitation-${viewport.width}.png`,fullPage:true});
+  const geometry=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}));
+  const imageHealth=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.offsetWidth>0&&!i.complete||i.offsetWidth>0&&i.complete&&i.naturalWidth===0).map(i=>i.src));
+  const maps=await page.locator('a[href*="google.com"]').evaluateAll(as=>as.map(a=>a.href));
+  reports.push({viewport,geometry,text:after,missing,exceptions,imageHealth,maps,externalOrigins:[...new Set(requests.filter(u=>/^https?:/.test(u)).map(u=>new URL(u).origin))]});
+  fs.writeFileSync('.review/browser/report.json',JSON.stringify(reports,null,2));
+  assert.match(after,/Mangalya Elite/i,'Wedding details render');
+  assert.match(after,/Aakash Family Club/i,'Reception details render');
+  assert.match(after,/March 11, 2027/,'Wedding date preserved');
+  assert.match(after,/March 20, 2027/,'Reception date preserved');
+  assert.equal(geometry.scrollWidth<=geometry.width+2,true,'No horizontal overflow');
+  assert.equal(imageHealth.length,0,'Images load');
+  assert.equal(missing.length,0,'Runtime assets load');
+  assert.equal(exceptions.length,0,'No JavaScript exceptions');
+  assert.equal(requests.some(u=>u.includes('owl-4pf52t.my.canva.site')),false,'No dependency on original Canva hostname');
+  await context.close();
+ }
+ await browser.close();
+ console.log('PASS: original envelope navigation and complete invitation at phone and desktop sizes.');
+})().catch(error=>{console.error(error);process.exit(1)});

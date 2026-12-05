@@ -1,0 +1,11 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[27918],{
+
+/***/ 589809:
+(function(_,__,__webpack_require__){__webpack_require__.n_x=__webpack_require__.n;const __web_req__=__webpack_require__;__web_req__(646335);__web_req__(144328);globalThis._5f74ec40302898c5a55451c9fbd04240=globalThis._5f74ec40302898c5a55451c9fbd04240||{};(function(__c){__c.zHd={Xj:__c.Iv()(({Vw:{WA:a}})=>({...__c.KR,metadata:{type:"demo-11",name:__c.Dc("vAIjvQ",[11])},zW:["responsive"],C:{type:0,Xy:({C:b})=>{var c=a.classes.y7,d=a.classes.Jfa,e=a.classes.g0,f=__c.XKc.create({...__c.ATc,box:{top:50,left:50,width:50,height:50},Iv:[4],le:2,text:{...__c.Dm,stream:__c.Hi().Fb("\n").build()},Xc:void 0});Object.defineProperty(f,"text",{get:()=>b.UWa});var g=d.create({},{M:{Va:a.list([()=>e.create({d:"M75 50 L100 100 L50 100 Z"},{M:{fill:c.create({},{attributes:{color:"#f5a623",
+va:.2}})}})]),oc:a.list([f])},attributes:{top:50,left:50,width:50,height:50,viewBox:{top:50,left:50,width:50,height:50},Yf:{...__c.QP,jW:!0}}});d={text:{...__c.Dm,stream:__c.Hi().attrs({color:"#ff5555","font-size":12}).Fb("hi cell\n").build()},Xc:void 0};d={...__c.RP,content:d};var h=__c.ZLc.create({...__c.kTc,id:"LBBBBBBBBBBBBBBH",layout:{...__c.gDb,columns:[{id:"A",width:50},{id:"B",width:50}],rows:[{height:1,minHeight:1,fj:new Map([["A","A1"],["B","B1"]])}],cellPadding:2,borderStyle:{color:"#4df04a",
+weight:.5,pb:[]}},cells:new Map([["A1",d],["B1",d]]),top:15,left:10,width:80,height:18,L:280,P:63,locked:!0,Yf:{...__c.QP,jW:!0}});Object.defineProperty(h.cells.get("A1").content,"text",{get:()=>b.Pyb});Object.defineProperty(h.cells.get("B1").content,"text",{get:()=>b.Ryb});d={...__c.zTc,text:{...__c.Dm,stream:__c.Hi().attrs({color:"#281caf","font-size":3}).Fb("ok ?\n").build()},width:16,height:14,position:.5};var k=__c.PLc.create({...__c.yTc,start:{...__c.SP,position:{top:60,left:10}},end:{...__c.SP,
+marker:3,position:{top:60,left:50}},id:"LBBBBBBBBBBBBBJ",top:58,left:10,width:40,height:4,weight:2,color:"#00c4cc",oc:[d]});Object.defineProperty(k.oc.first(()=>!0),"text",{get:()=>b.uNb});return{Wa:a.list(()=>[g,h,k])}}}}))};
+}).call(globalThis,globalThis._5f74ec40302898c5a55451c9fbd04240);})
+
+}])
+//# sourceMappingURL=sourcemaps/249dffeec3ed05aa.js.map

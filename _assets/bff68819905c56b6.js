@@ -1,0 +1,11 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[92935],{
+
+/***/ 624864:
+(function(_,__,__webpack_require__){__webpack_require__.n_x=__webpack_require__.n;const __web_req__=__webpack_require__;__web_req__(646335);globalThis._5f74ec40302898c5a55451c9fbd04240=globalThis._5f74ec40302898c5a55451c9fbd04240||{};(function(__c){var Qie;__c.Bka=function(a,b=globalThis){b=b.TEST_TELEMETRY_SDK;if(b!=null&&a.wEa.Vh!=null){b=b.interactions;var c=b.push,d=a.event,e=a.eventId,f=Qie(a.wEa),g=a.cyb;c.call(b,{event:d,eventId:e,telemetryContext:f,buildContext:{variant:g.variant,version:g.version,releaseName:g.releaseName,deploymentGroup:g.deploymentGroup,stack:g.stack},domainContexts:a.BK,schemalessProperties:a.aYb,properties:a.Bg})}};
+Qie=function(a){var b=a.TRa;return{interactionName:a.Vh,status:a.status,statusDescription:a.vE,traceId:a.traceId,spanId:a.spanId,traceSampleContext:{sampleResult:a.cQ.MVa,rv:a.cQ.iy,th:a.cQ.th},rawStartTime:a.sna,rawEndTime:a.gkb,durationMs:a.dc,durationWithIdleMs:a.Ekc,timeToLastRenderMarkerMs:a.bTc,timeToLastActivityMs:a.aTc,timeToLastRequiredMarkerMs:a.cTc,perceivedFrameDurationMs:a.mIc,interactionLatencyMs:a.Suc,wasAlwaysVisible:a.cGa,errors:a.errors.map(c=>{var d=c.UNc;return{id:c.id,type:c.type,
+message:c.message,spanId:c.spanId,rawTimestamp:c.hkb,handled:c.handled,level:c.level,sentrySampleContext:d==null?void 0:{sampleResult:d.MVa,rv:d.iy,th:d.th},sentryEventId:c.UZ}}),spans:a.spans.map(c=>({name:c.name,spanId:c.spanId,parentSpanId:c.parentSpanId,rawStartTime:c.sna,rawEndTime:c.gkb,durationMs:c.dc,parentOffsetStartMs:c.Rma,rootOffsetStartMs:c.WL,status:c.status,...(c.attributes==null?{}:{attributes:c.attributes})})),migrationContext:b==null?void 0:{uopName:b.trb,uopType:b.nXc,uopApp:b.kXc,
+uopSource:b.mXc},markers:a.markers.map(c=>({name:c.name,isRequired:c.Paa,status:c.status,rawTime:c.XUa,parentOffsetStartMs:c.Rma,rootOffsetStartMs:c.WL,kind:c.kind})),pendingMarkers:a.Qx,trackEvents:a.aUc.map(c=>({eventId:c.eventId,event:c.event,properties:c.Bg,timestamp:c.timestamp})),...(a.metrics==null?{}:{metrics:a.metrics})}};
+}).call(globalThis,globalThis._5f74ec40302898c5a55451c9fbd04240);})
+
+}])
+//# sourceMappingURL=sourcemaps/bff68819905c56b6.js.map
