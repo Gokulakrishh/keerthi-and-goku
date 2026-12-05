@@ -1,20 +1,30 @@
-# keerthi-and-goku
-Gokulakrishnan & Kiruthika — wedding invitation preview, adapted from the supplied Canva PDF.
+# Gokulakrishnan & Kiruthika — the original invitation
 
-Preview: https://gokulakrishh.github.io/keerthi-and-goku/
+Independent hosting of the supplied Canva invitation at **gokuwedskeerthi.com**.
 
-## Content
+## Design fidelity
 
-The teal and gold palette, photos, peacock feathers, illustrations, names, dates, venue addresses, and invitation wording come from `invi.pdf`. Only the actual invitation content is used; unused template pages are excluded. The source PDF stays local and is ignored by Git.
+The visible invitation uses high-resolution rendered artwork from pages 1 and 2 of the user's `invi.pdf`. It preserves the exact typography, wording, layout, colours, photos, peacock feathers, and venue illustrations. Five contiguous image sections keep the original scrolling composition and allow progressive loading. Unused template pages 3 and 4 are excluded.
 
-The wedding time is preserved as printed (`8:30–10:00`); the source does not specify AM/PM. The reception is `6:30 pm onwards`. Map buttons search the exact venue names and addresses.
+This replaces the previous redesigned preview. It is an image-based reproduction, not an editable Canva import. A PDF does not contain Canva's animation timing, so the opening transition is recreated; individual Canva effects are not reproduced. The optional instrumental music is an original synthesized sample, not the original soundtrack.
 
-The optional music is an original synthesized instrumental sample. Replace it with the couple's selected music later. No autoplay: guests opt in or press the music control. Music pauses when the tab is hidden.
+The page has no Canva runtime dependency, iframe, external assets, or redirects to Canva. Cancelling Canva does not affect this independently hosted copy. Artwork is kept at its original aspect ratio; map links overlay the two venue details. Expandable HTML event details provide readable, selectable text and accessible directions. The invitation and map links work without JavaScript.
 
-## Development
+## Local development
 
-Run `python3 -m http.server 4173` and visit `http://localhost:4173`. No build tools or dependencies are required. The invitation works without JavaScript; the envelope and music are progressive enhancements.
+Run `python3 -m http.server 4173`, then open `http://localhost:4173`. No packages or build step are needed. `invi.pdf` and `.review/` stay local and are ignored by Git.
 
-## Hosting
+## Custom domain
 
-GitHub Pages serves the root of `main`. The preview asks search engines not to index it; the site and repository are public. A custom domain can be connected later.
+Hosting: GitHub Pages, `main`, root directory. Domain: `gokuwedskeerthi.com`.
+
+Cloudflare DNS (TTL Auto; DNS only / grey cloud):
+
+| Type | Name | Target |
+| --- | --- | --- |
+| CNAME | @ | gokulakrishh.github.io |
+| CNAME | www | gokulakrishh.github.io |
+
+Cloudflare flattens the apex CNAME. Replace conflicting web records at `@` and `www`, and disable any redirect rule that forwards this domain to Canva. Keep unrelated email and verification records. Once DNS validates and GitHub's certificate is issued, enable Enforce HTTPS in repository Settings → Pages.
+
+The preview remains `noindex, nofollow` until the couple decides it is ready for public search indexing. The repository and website themselves are public.

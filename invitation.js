@@ -21,6 +21,7 @@ function setMusicUI() {
   musicToggle.classList.toggle('playing', isPlaying);
   musicToggle.setAttribute('aria-pressed', String(isPlaying));
   musicToggle.setAttribute('aria-label', isPlaying ? 'Pause preview music' : 'Play preview music');
+  musicToggle.title = isPlaying ? 'Pause sample music' : 'Play sample music';
   document.getElementById('music-label').textContent = isPlaying ? 'Music on' : 'Music off';
 }
 function tone(midi, time, duration, volume) {
@@ -72,7 +73,7 @@ openButton.addEventListener('click', () => {
   cover.classList.add('leaving');
   const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550;
   setTimeout(() => {
-    cover.hidden = true; invitation.hidden = false; invitation.classList.add('invitation-enter');
+    cover.hidden = true; invitation.hidden = false; musicToggle.hidden = false; invitation.classList.add('invitation-enter');
     window.scrollTo({top:0, behavior:'instant'});
     document.getElementById('couple-names').focus({preventScroll:true});
   }, delay);
@@ -83,10 +84,10 @@ musicToggle.addEventListener('click', async () => {
   finally { musicToggle.disabled = false; }
 });
 reopenButton.addEventListener('click', async () => {
-  await stopMusic(); invitation.hidden = true; cover.hidden = false;
+  await stopMusic(); invitation.hidden = true; cover.hidden = false; musicToggle.hidden = true;
   cover.classList.remove('leaving'); openButton.disabled = false;
   window.scrollTo({top:0, behavior:'instant'}); openButton.focus({preventScroll:true});
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && isPlaying) stopMusic(); });
 // Without JavaScript, the complete invitation remains readable and maps still work.
-invitation.hidden = true; cover.hidden = false; musicToggle.hidden = false; reopenButton.hidden = false;
+invitation.hidden = true; cover.hidden = false; musicToggle.hidden = true; reopenButton.hidden = false;
