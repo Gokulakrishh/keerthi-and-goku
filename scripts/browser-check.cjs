@@ -32,7 +32,7 @@ const assert = require('node:assert/strict');
    await sections.nth(i).scrollIntoViewIfNeeded();
    await page.waitForTimeout(1000);
   }
-  for (const [label,text] of [['wedding','Mangalya Elite Wedding Events'],['reception','Aakash Family Club']]) {
+  for (const [label,text] of [['wedding','Mangalya Heritage Venue'],['reception','Aakash Family Club']]) {
    await page.getByText(text,{exact:true}).scrollIntoViewIfNeeded();
    await page.waitForTimeout(1500);
    await page.screenshot({path:`.review/browser/${label}-${viewport.width}.png`,fullPage:true});
@@ -40,11 +40,11 @@ const assert = require('node:assert/strict');
   const after=await page.locator('body').innerText();
   const geometry=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}));
   const imageHealth=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.offsetWidth>0&&!i.complete||i.offsetWidth>0&&i.complete&&i.naturalWidth===0).map(i=>i.src));
-  const maps=await page.locator('a[href*="google.com"]').evaluateAll(as=>as.map(a=>a.href));
+  const maps=await page.locator('a[href*="maps.app.goo.gl"]').evaluateAll(as=>as.map(a=>a.href));
   reports.push({viewport,geometry,text:after,missing,exceptions,imageHealth,maps,externalOrigins:[...new Set(requests.filter(u=>/^https?:/.test(u)).map(u=>new URL(u).origin))]});
   fs.writeFileSync('.review/browser/report.json',JSON.stringify(reports,null,2));
   assert.equal(maps.length,2,'Both map links preserved');
-  assert.match(after,/Mangalya Elite/i,'Wedding details render');
+  assert.match(after,/Mangalya Heritage Venue/i,'Wedding details render');
   assert.match(after,/Aakash Family Club/i,'Reception details render');
   assert.match(after,/March 11, 2027/,'Wedding date preserved');
   assert.match(after,/March 20, 2027/,'Reception date preserved');
