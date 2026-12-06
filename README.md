@@ -6,7 +6,7 @@ Independent hosting of the couple's original published Canva invitation, prepare
 
 The published export supplies the original layout, typography, responsive rules, photographs, illustrations, videos, and animation code. The wax-seal entrance opens the second page locally. No new layout or substitute invitation wording has been introduced.
 
-The export's base URL and entrance link are changed for this domain. All 444 published assets and dependencies are stored in `_assets/`, including fonts, image variants, runtime chunks, animation videos, and HLS playlists. Guests do not navigate to the original Canva hostname. There is no Canva iframe or redirect.
+The export's base URL and entrance link are changed for this domain. The published assets and dependencies are stored in `_assets/`, including fonts, image variants, runtime chunks, animation videos, and HLS playlists. Guests do not navigate to the original Canva hostname. There is no Canva iframe or redirect.
 
 The earlier original-PDF artwork remains in `assets/original/` as a local design reference/fallback resource; the live export uses `_assets/`. The source PDF and downloaded source responses are excluded from Git. The sample music from the first custom preview is not injected into this export.
 
@@ -20,17 +20,22 @@ Run `python3 -m http.server 4173`, then open `http://localhost:4173`. No build s
 
 `scripts/prepare-export.py` reconstructs the hosted files from `.review/canva-source.html` if the original response is present. Generated export files should otherwise be treated as a snapshot; future design updates should come from the couple's original design.
 
-## Custom domain
+## Cloudflare hosting (selected deployment)
 
-Hosting: GitHub Pages, `main`, root directory. Domain: `gokuwedskeerthi.com`.
+Build the upload file with `python3 scripts/package-cloudflare.py`. The ZIP at `dist/gokuwedskeerthi-cloudflare.zip` contains only the static website, without the source PDF, Git history, review files, or test tools. It has fewer than 1,000 files and each asset is under 25 MiB, within Cloudflare Pages dashboard upload limits.
 
-Cloudflare DNS (TTL Auto; DNS only / grey cloud):
+1. Open Cloudflare → Workers & Pages → Create application → Pages → Drag and drop your files (the dashboard may label this “Upload assets”).
+2. Name the project `gokuwedskeerthi`, upload the ZIP, and select Deploy site.
+3. Open the project → Custom domains → Set up a custom domain.
+4. Enter `gokuwedskeerthi.com` and follow the prompts. Because the domain is already in this Cloudflare account, Cloudflare can create its DNS record automatically.
+5. Wait for the domain and HTTPS certificate to show Active, then open the HTTPS address on a phone.
 
-| Type | Name | Target |
-| --- | --- | --- |
-| CNAME | @ | gokulakrishh.github.io |
-| CNAME | www | gokulakrishh.github.io |
+Use the Pages **Custom domains** flow; simply adding a DNS record is insufficient. Disable any existing redirect rule that forwards the domain to Canva. Keep unrelated email and verification records.
 
-Cloudflare flattens the apex CNAME. Replace conflicting web records at `@` and `www`, and disable any redirect rule that forwards this domain to Canva. Keep unrelated email and verification records. Once DNS validates and GitHub's certificate is issued, enable Enforce HTTPS in repository Settings → Pages.
+Cloudflare account access is not available in this workspace, so the upload and custom domain activation must be completed in the owner's dashboard. The domain has not been verified live.
+
+References: [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) and [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+
+GitHub holds the source and runs browser checks. The older GitHub Pages configuration is not required for Cloudflare hosting. No DNS records need to point to GitHub for this deployment.
 
 The preview asks search engines not to index it. The website and repository are public.
