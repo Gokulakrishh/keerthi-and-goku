@@ -4,11 +4,11 @@ Independent hosting of the couple's original published Canva invitation, prepare
 
 ## What is preserved
 
-The published export supplies the original layout, typography, responsive rules, photographs, illustrations, videos, and animation code. The wax-seal entrance opens the second page locally. No new layout or substitute invitation wording has been introduced.
+The published export supplies the original layout, typography, responsive rules, photographs, illustrations, videos, and animation code. The wax-seal entrance opens the second page locally. The venue names link directly to their Google Maps locations, and “Mangalya Elite Wedding Events” is updated to “Mangalya Heritage Venue.”
 
 The export's base URL and entrance link are changed for this domain. The published assets and dependencies are stored in `_assets/`, including fonts, image variants, runtime chunks, animation videos, and HLS playlists. Guests do not navigate to the original Canva hostname. There is no Canva iframe or redirect.
 
-The earlier original-PDF artwork remains in `assets/original/` as a local design reference/fallback resource; the live export uses `_assets/`. The source PDF and downloaded source responses are excluded from Git. The sample music from the first custom preview is not injected into this export.
+The earlier original-PDF artwork remains in `assets/original/` as a local design reference; the live export uses `_assets/`. The supplied theme music is included and begins on the reveal interaction. The source PDF and downloaded source responses are excluded from Git.
 
 ## Checks
 
