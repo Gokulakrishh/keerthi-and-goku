@@ -7,22 +7,27 @@ const assert = require('node:assert/strict');
  const reports=[];
  for (const viewport of [{width:390,height:844},{width:1440,height:1000}]) {
   const context = await browser.newContext({viewport,deviceScaleFactor:1});
-  const page = await context.newPage();
   const missing=[],exceptions=[],requests=[];
-  page.on('pageerror', e=>exceptions.push(String(e)));
-  page.on('request', r=>requests.push(r.url()));
-  page.on('response', r=>{if(r.status()>=400 && r.url().includes('/_assets/')) missing.push({url:r.url(),status:r.status()});});
+  context.on('page', opened=>opened.on('pageerror',e=>exceptions.push(String(e))));
+  context.on('request', r=>requests.push(r.url()));
+  context.on('response', r=>{if(r.status()>=400 && r.url().includes('/_assets/')) missing.push({url:r.url(),status:r.status()});});
+  let page = await context.newPage();
   await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:90000});
   await page.waitForTimeout(6000);
   await page.screenshot({path:`.review/browser/envelope-${viewport.width}.png`,fullPage:true});
   const before=await page.locator('body').innerText();
   const links=await page.locator('a').evaluateAll(as=>as.map(a=>({text:a.textContent,url:a.href})));
-  console.log('ENVELOPE',viewport.width,JSON.stringify({text:before.slice(0,1200),links,missing,exceptions,requests}));
+  console.log('ENVELOPE',viewport.width,JSON.stringify({text:before.slice(0,1200),links,missing,exceptions}));
   fs.writeFileSync(`.review/browser/envelope-${viewport.width}.html`,await page.content());
   fs.writeFileSync('.review/browser/initial.json',JSON.stringify({missing,exceptions,requests},null,2));
   const entrance=page.locator('a[href*="page-2"]').first();
   await entrance.waitFor({state:'visible',timeout:30000});
-  await entrance.click();
+  if (await entrance.getAttribute('target') === '_blank') {
+   const [invitation] = await Promise.all([context.waitForEvent('page'), entrance.click()]);
+   page = invitation;
+  } else {
+   await entrance.click();
+  }
   await page.waitForURL(/\/page-2\/?$/,{timeout:30000});
   await page.waitForTimeout(8000);
   // Scroll through the complete invitation to exercise lazy image/video loading.
