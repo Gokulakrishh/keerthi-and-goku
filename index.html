@@ -68,4 +68,32 @@
       value[key] = new URL('/page-2/', window.location.href).href;
     } else if (typeof value[key] === 'object') localNavigation(value[key]);
   }
-})(window.bootstrap);</script><script crossorigin="anonymous" src="_assets/32bcb9c0b47896d7.runtime.js" defer integrity="sha512-RbODLvntMKHW8QPDpLJQ+rqvgJW7s9ZpwZQmEbkwy/veCdvL0vIV51yIC3I9fENmKGfxC3Twx7D2dg66Et7MtQ==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/98be78a8f77ca51f.s4le6a.vendor.js" defer integrity="sha512-O4sGcqKwRMF2crAeKD/dWXpiez1Qc7j+tbaCKby9r6kDetcVqL+/ZDFhPzSZyDPJni7/r7Kytg1rhL+ED/P7Jw==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/f5a9fdae04424777.vendor.js" defer integrity="sha512-LpLu7BusKb1GktUaqmu/y5iKcKCSwv4v30LkMk+R8XVkHD4ou46RSR1fF/zyWZtCLKpSKhO74KmleD481Vuhag==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/1057273751e9081c.strings.js" integrity="sha512-16RQTIZSaCNIG7vMa4yUHYVKdzOznxaVj8D25/Y9MRQ5wdXgcX2b+tHdayGOZ1wCupj9pDoxjwGBpR2i4OCRJQ==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/6f77432eaecf6caf.en-IN.js" integrity="sha512-J4kL7sSA1tUfbyteT/p4Tbh3tV67WQVlIVOTYEwoEM6eSC+RnbpWjM8LvXhWHbZRlNrbPUydnyiigL0anBnysg==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/155161ee59522b78.js" defer integrity="sha512-O8dPUVSv+QfduoGAed83dFANiejyhHBTvPHsJFnpO7G14Lww3rP1Bi1RrpBh+VzkgUUZb98RisX4h6MDZ+NpVg==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script></body></html>
+})(window.bootstrap);
+// Keep the original invisible seal link and visible prompt usable on every
+// viewport, including when Canva's artwork overlaps the link after animation.
+function invitationEntrance(target) {
+  return target instanceof Element && target.closest('#LBZMspT9Lt4mslGJ, #LBpCrng5452fBcpL');
+}
+function openInvitation(event) {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  window.location.assign('/page-2/');
+}
+document.addEventListener('click', function(event) {
+  if (invitationEntrance(event.target)) openInvitation(event);
+}, true);
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Enter' && invitationEntrance(event.target)) openInvitation(event);
+}, true);
+const entranceObserver = new MutationObserver(function() {
+  const prompt = document.getElementById('LBZMspT9Lt4mslGJ');
+  if (prompt) {
+    prompt.setAttribute('role', 'link');
+    prompt.setAttribute('tabindex', '0');
+    prompt.setAttribute('aria-label', 'Open wedding invitation');
+    prompt.style.cursor = 'pointer';
+    entranceObserver.disconnect();
+  }
+});
+entranceObserver.observe(document.getElementById('root'), {childList:true, subtree:true});
+</script><script crossorigin="anonymous" src="_assets/32bcb9c0b47896d7.runtime.js" defer integrity="sha512-RbODLvntMKHW8QPDpLJQ+rqvgJW7s9ZpwZQmEbkwy/veCdvL0vIV51yIC3I9fENmKGfxC3Twx7D2dg66Et7MtQ==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/98be78a8f77ca51f.s4le6a.vendor.js" defer integrity="sha512-O4sGcqKwRMF2crAeKD/dWXpiez1Qc7j+tbaCKby9r6kDetcVqL+/ZDFhPzSZyDPJni7/r7Kytg1rhL+ED/P7Jw==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/f5a9fdae04424777.vendor.js" defer integrity="sha512-LpLu7BusKb1GktUaqmu/y5iKcKCSwv4v30LkMk+R8XVkHD4ou46RSR1fF/zyWZtCLKpSKhO74KmleD481Vuhag==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/1057273751e9081c.strings.js" integrity="sha512-16RQTIZSaCNIG7vMa4yUHYVKdzOznxaVj8D25/Y9MRQ5wdXgcX2b+tHdayGOZ1wCupj9pDoxjwGBpR2i4OCRJQ==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/6f77432eaecf6caf.en-IN.js" integrity="sha512-J4kL7sSA1tUfbyteT/p4Tbh3tV67WQVlIVOTYEwoEM6eSC+RnbpWjM8LvXhWHbZRlNrbPUydnyiigL0anBnysg==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/155161ee59522b78.js" defer integrity="sha512-O8dPUVSv+QfduoGAed83dFANiejyhHBTvPHsJFnpO7G14Lww3rP1Bi1RrpBh+VzkgUUZb98RisX4h6MDZ+NpVg==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script></body></html>

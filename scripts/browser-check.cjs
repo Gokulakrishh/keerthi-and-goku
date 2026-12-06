@@ -20,30 +20,30 @@ const assert = require('node:assert/strict');
   console.log('ENVELOPE',viewport.width,JSON.stringify({text:before.slice(0,1200),links,missing,exceptions}));
   fs.writeFileSync(`.review/browser/envelope-${viewport.width}.html`,await page.content());
   fs.writeFileSync('.review/browser/initial.json',JSON.stringify({missing,exceptions,requests},null,2));
-  const entrance=page.locator('a[href*="page-2"]').first();
+  const entrance=page.getByText('Tap to reveal',{exact:true});
   await entrance.waitFor({state:'visible',timeout:30000});
-  if (await entrance.getAttribute('target') === '_blank') {
-   const [invitation] = await Promise.all([context.waitForEvent('page'), entrance.click()]);
-   page = invitation;
-  } else {
-   await entrance.click();
-  }
+  await entrance.click();
   await page.waitForURL(/\/page-2\/?$/,{timeout:30000});
-  await page.waitForTimeout(8000);
-  // Scroll through the complete invitation to exercise lazy image/video loading.
-  for(let y=0;y<await page.evaluate(()=>document.documentElement.scrollHeight);y+=viewport.height) {
-   await page.evaluate(y=>window.scrollTo(0,y),y);
-   await page.waitForTimeout(250);
-  }
-  await page.evaluate(()=>window.scrollTo(0,0));
-  await page.waitForTimeout(2000);
-  const after=await page.locator('body').innerText();
+  await page.waitForTimeout(5000);
   await page.screenshot({path:`.review/browser/invitation-${viewport.width}.png`,fullPage:true});
+  // Canva uses a nested scroll area, so scroll each section into view directly.
+  const sections=page.locator('section');
+  for(let i=0;i<await sections.count();i++) {
+   await sections.nth(i).scrollIntoViewIfNeeded();
+   await page.waitForTimeout(1000);
+  }
+  for (const [label,text] of [['wedding','Mangalya Elite Wedding Events'],['reception','Aakash Family Club']]) {
+   await page.getByText(text,{exact:true}).scrollIntoViewIfNeeded();
+   await page.waitForTimeout(1500);
+   await page.screenshot({path:`.review/browser/${label}-${viewport.width}.png`,fullPage:true});
+  }
+  const after=await page.locator('body').innerText();
   const geometry=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}));
   const imageHealth=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.offsetWidth>0&&!i.complete||i.offsetWidth>0&&i.complete&&i.naturalWidth===0).map(i=>i.src));
   const maps=await page.locator('a[href*="google.com"]').evaluateAll(as=>as.map(a=>a.href));
   reports.push({viewport,geometry,text:after,missing,exceptions,imageHealth,maps,externalOrigins:[...new Set(requests.filter(u=>/^https?:/.test(u)).map(u=>new URL(u).origin))]});
   fs.writeFileSync('.review/browser/report.json',JSON.stringify(reports,null,2));
+  assert.equal(maps.length,2,'Both map links preserved');
   assert.match(after,/Mangalya Elite/i,'Wedding details render');
   assert.match(after,/Aakash Family Club/i,'Reception details render');
   assert.match(after,/March 11, 2027/,'Wedding date preserved');
