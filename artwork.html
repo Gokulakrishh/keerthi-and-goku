@@ -96,20 +96,57 @@ const entranceObserver = new MutationObserver(function() {
   }
 });
 entranceObserver.observe(document.getElementById('root'), {childList:true, subtree:true});
+// The renderer positions a transparent layer over the venue text. Place native
+// links above that layer and follow the rendered text as the invitation scrolls.
 const venues = [
-  ['LB4XwQzjsJcC1GgZ','Mangalya Heritage Venue','2wJUNz9GS64gnXf59'],
-  ['LBZcqdC3wXV79Gq0','Aakash Family Club','mmfGWS4YfMHiQ9m18']
+  ['LB4XwQzjsJcC1GgZ','LBy9hcN2hB6LG93L','Mangalya Heritage Venue','2wJUNz9GS64gnXf59'],
+  ['LBZcqdC3wXV79Gq0','LB3KKsQMyCpCNCJW','Aakash Family Club','mmfGWS4YfMHiQ9m18']
 ];
-new MutationObserver(() => {
-  for (const [id,name,key] of venues) {
-    const box=document.getElementById(id);
-    if (!box || box.querySelector('a')) continue;
-    const label=[...box.querySelectorAll('span')].find(el=>!el.children.length && el.textContent.trim()===name);
-    if (!label) continue;
-    const link=document.createElement('a');
-    link.href='https://maps.app.goo.gl/'+key;
-    link.target='_blank';link.rel='noopener';link.style.color='inherit';
-    label.replaceWith(link);link.append(label);
+function venueRange(box, name) {
+  const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  let combined = '';
+  while (walker.nextNode()) {
+    nodes.push([walker.currentNode, combined.length]);
+    combined += walker.currentNode.data;
   }
-}).observe(document.getElementById('root'),{childList:true,subtree:true});
+  const start = combined.indexOf(name);
+  if (start < 0) return null;
+  const end = start + name.length;
+  const range = document.createRange();
+  for (const [node, offset] of nodes) {
+    if (offset <= start && start < offset + node.length) range.setStart(node,start-offset);
+    if (offset < end && end <= offset + node.length) range.setEnd(node,end-offset);
+  }
+  return range;
+}
+if (location.pathname.startsWith('/page-2')) {
+  for (const [id,pinId,name,key] of venues) {
+    const link = document.createElement('a');
+    link.href = 'https://maps.app.goo.gl/' + key;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label',name + ' — open in Google Maps');
+    link.title = 'Open ' + name + ' in Google Maps';
+    link.style.cssText = 'position:fixed;z-index:2147483647;display:none;cursor:pointer;background:transparent';
+    document.body.append(link);
+    let range;
+    function align() {
+      if (!range || !range.startContainer.isConnected || range.collapsed) {
+        const box = document.getElementById(id);
+        range = box && venueRange(box,name);
+      }
+      const rect = range && range.getBoundingClientRect();
+      if (rect && rect.width && rect.bottom > 0 && rect.top < innerHeight) {
+        const pin = document.getElementById(pinId)?.getBoundingClientRect();
+        const left = pin && pin.bottom >= rect.top && pin.top <= rect.bottom
+          ? Math.min(pin.left, rect.left) : rect.left;
+        Object.assign(link.style,{display:'block',left:left+'px',top:(rect.top-4)+'px',
+          width:(rect.right-left)+'px',height:(rect.height+8)+'px'});
+      } else link.style.display = 'none';
+      requestAnimationFrame(align);
+    }
+    align();
+  }
+}
 </script><script crossorigin="anonymous" src="_assets/32bcb9c0b47896d7.runtime.js" defer integrity="sha512-RbODLvntMKHW8QPDpLJQ+rqvgJW7s9ZpwZQmEbkwy/veCdvL0vIV51yIC3I9fENmKGfxC3Twx7D2dg66Et7MtQ==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/98be78a8f77ca51f.s4le6a.vendor.js" defer integrity="sha512-O4sGcqKwRMF2crAeKD/dWXpiez1Qc7j+tbaCKby9r6kDetcVqL+/ZDFhPzSZyDPJni7/r7Kytg1rhL+ED/P7Jw==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/f5a9fdae04424777.vendor.js" defer integrity="sha512-LpLu7BusKb1GktUaqmu/y5iKcKCSwv4v30LkMk+R8XVkHD4ou46RSR1fF/zyWZtCLKpSKhO74KmleD481Vuhag==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/1057273751e9081c.strings.js" integrity="sha512-16RQTIZSaCNIG7vMa4yUHYVKdzOznxaVj8D25/Y9MRQ5wdXgcX2b+tHdayGOZ1wCupj9pDoxjwGBpR2i4OCRJQ==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/6f77432eaecf6caf.en-IN.js" integrity="sha512-J4kL7sSA1tUfbyteT/p4Tbh3tV67WQVlIVOTYEwoEM6eSC+RnbpWjM8LvXhWHbZRlNrbPUydnyiigL0anBnysg==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script><script crossorigin="anonymous" src="_assets/155161ee59522b78.js" defer integrity="sha512-O8dPUVSv+QfduoGAed83dFANiejyhHBTvPHsJFnpO7G14Lww3rP1Bi1RrpBh+VzkgUUZb98RisX4h6MDZ+NpVg==" nonce="3096fcc6-6e0c-4e96-ad96-97c978b7b260"></script></body></html>

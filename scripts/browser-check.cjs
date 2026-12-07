@@ -6,7 +6,7 @@ const fs=require('node:fs');
   const browser=await chromium.launch();
   const base=process.env.INVITATION_URL || 'http://127.0.0.1:4173';
   for(const width of [390,1440]){
-    const page=await browser.newPage({viewport:{width,height:width===390?844:1000}});
+    const page=await browser.newPage({hasTouch:width===390,viewport:{width,height:width===390?844:1000}});
     page.on('pageerror', e=>console.log('Page error',e.message));
     await page.goto(base);
     const art=page.frameLocator('iframe');
@@ -22,8 +22,20 @@ const fs=require('node:fs');
       await page.screenshot({path:'.review/browser/'+name+'-'+width+'.png'});
     }
     for(const [name,key] of [['Mangalya Heritage Venue','2wJUNz9GS64gnXf59'],['Aakash Family Club','mmfGWS4YfMHiQ9m18']]){
-      await art.getByText(name,{exact:true}).first().scrollIntoViewIfNeeded();
-      assert(await art.locator('a[href="https://maps.app.goo.gl/'+key+'"]').count());
+      const label = art.getByText(name,{exact:true}).first();
+      await label.scrollIntoViewIfNeeded();
+      const link = art.getByRole('link',{name:name+' — open in Google Maps',exact:true});
+      await link.waitFor();
+      const box = await label.boundingBox();
+      const x = box.x + box.width/2, y = box.y + box.height/2;
+      const destination = 'https://maps.app.goo.gl/'+key;
+      await page.context().route(destination, route=>route.fulfill({body:'Maps destination verified'}));
+      const opened = page.waitForEvent('popup',{timeout:8000});
+      if(width===390) await page.touchscreen.tap(x,y);
+      else await page.mouse.click(x,y);
+      const maps = await opened;
+      await maps.waitForURL(destination);
+      await maps.close();
     }
     assert.equal(await page.locator('#theme').evaluate(a=>a.paused),false);
     await page.close();
