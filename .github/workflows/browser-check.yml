@@ -3,6 +3,13 @@ on:
   push:
     branches: [main, original-canva-export]
   workflow_dispatch:
+    inputs:
+      site:
+        description: Invitation URL to check
+        type: choice
+        options:
+          - https://gokuwedskeerthi.com
+          - https://original-preview.gokuwedskeerthi.pages.dev
 permissions:
   contents: read
 jobs:
@@ -19,6 +26,8 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.65.2
           npx playwright install --with-deps chromium
       - name: Start local preview and check original design
+        env:
+          INVITATION_URL: ${{ inputs.site || 'https://original-preview.gokuwedskeerthi.pages.dev' }}
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/invitation-http.log 2>&1 &
           for attempt in 1 2 3 4 5; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break || sleep 1; done
