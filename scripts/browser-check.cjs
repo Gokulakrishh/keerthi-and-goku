@@ -18,6 +18,23 @@ const fs=require('node:fs');
     await page.waitForFunction(()=>document.querySelector('#theme').currentTime>1);
     const greeting = art.locator('#LBsBW8HP75MVzL8P');
     await greeting.waitFor({state:'attached'});
+    const curtain = art.locator('#LBylVBWRSr1XSTyQ');
+    await curtain.waitFor({state:'attached'});
+    const drop = await curtain.evaluate(el => {
+      const motion = el.getAnimations().find(a => a.animationName === 'gold-curtain-drop');
+      if (!motion) throw Error('Missing curtain drop');
+      motion.pause();
+      const bounds = time => {
+        motion.currentTime = time;
+        const {x,y} = el.getBoundingClientRect();
+        return {x,y};
+      };
+      const positions = [0,900,1800].map(bounds);
+      motion.finish();
+      return positions;
+    });
+    assert(drop[0].y < drop[1].y && drop[1].y < drop[2].y, 'Curtain drops downward');
+    assert(drop.every(p => Math.abs(p.x-drop[0].x)<1), 'Curtain stays horizontally aligned');
     await page.waitForTimeout(2200);
     await page.screenshot({path:'.review/browser/greeting-'+width+'.png'});
     for(const [id,name] of [['LByW9gfj4fYX3ZCv','photo'],['LB4XwQzjsJcC1GgZ','wedding'],['LBZcqdC3wXV79Gq0','reception'],['LBHS8T5bTLKYYtPx','portrait']]){
